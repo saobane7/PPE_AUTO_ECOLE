@@ -3,7 +3,7 @@ class Modele {
     private $connexionBDD;
 
     public function __construct() {
-        $serveur = "mysql:host=localhost;dbname=sat_auto;charset=utf8";
+        $serveur = "mysql:host=localhost;dbname=sat_auto;charset=utf8mb4";
         $utilisateur = "root";
         $motDePasse  = "";
 
@@ -19,10 +19,10 @@ class Modele {
     /*------------------CONNEXION----------------------------*/
 
     public function connexionAdmin($email, $motDePasse) {
-        $requete = $this->connexionBDD->prepare("SELECT * FROM user WHERE email = :email AND mdp = :mdp");
+        $requete = $this->connexionBDD->prepare("SELECT * FROM admin WHERE email = :email AND mdp = :mdp");
         $requete->execute([":email" => $email, ":mdp" => $motDePasse]);
         return $requete->fetch();
-    }
+}
 
     public function connexionClient($email, $motDePasse) {
         $requete = $this->connexionBDD->prepare("SELECT * FROM client WHERE email = :email AND mot_de_passe = :mdp");

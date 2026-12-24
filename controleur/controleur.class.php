@@ -11,40 +11,44 @@ class Controleur {
     /*---------------- CONNEXION------------------------*/
 
     public function connecterUtilisateur($email, $motDePasse, $typeUtilisateur) {
-        $utilisateurTrouve = null;
+    $utilisateurTrouve = null;
 
-        if ($typeUtilisateur === 'admin') {
-            $utilisateurTrouve = $this->modele->connexionAdmin($email, $motDePasse);
-            if ($utilisateurTrouve) {
-                $_SESSION['user_id']   = $utilisateurTrouve['iduser'];
-                $_SESSION['type_user'] = 'admin';
-                $_SESSION['nom']       = $utilisateurTrouve['nom'];
-                $_SESSION['prenom']    = $utilisateurTrouve['prenom'];
-            }
-        } elseif ($typeUtilisateur === 'client') {
-            $utilisateurTrouve = $this->modele->connexionClient($email, $motDePasse);
-            if ($utilisateurTrouve) {
-                $_SESSION['user_id']     = $utilisateurTrouve['id_client'];
-                $_SESSION['type_user']   = 'client';
-                $_SESSION['nom']         = $utilisateurTrouve['nom'];
-                $_SESSION['prenom']      = $utilisateurTrouve['prenom'];
-                $_SESSION['telephone']   = $utilisateurTrouve['telephone'];
-                $_SESSION['type_client'] = $utilisateurTrouve['type'];
-            }
-        } elseif ($typeUtilisateur === 'moniteur') {
-            $utilisateurTrouve = $this->modele->connexionMoniteur($email, $motDePasse);
-            if ($utilisateurTrouve) {
-                $_SESSION['user_id']   = $utilisateurTrouve['id_moniteur'];
-                $_SESSION['type_user'] = 'moniteur';
-                $_SESSION['nom']       = $utilisateurTrouve['nom'];
-                $_SESSION['prenom']    = $utilisateurTrouve['prenom'];
-                $_SESSION['telephone'] = $utilisateurTrouve['telephone'];
-                $_SESSION['agrement']  = $utilisateurTrouve['numero_agrement'];
-            }
+    if ($typeUtilisateur === 'admin') {
+        $utilisateurTrouve = $this->modele->connexionAdmin($email, $motDePasse);
+        if ($utilisateurTrouve) {
+            $_SESSION['user_id']   = $utilisateurTrouve['id_admin'];
+            $_SESSION['type_user'] = 'admin';
+            $_SESSION['nom']       = $utilisateurTrouve['nom'];
+            $_SESSION['prenom']    = $utilisateurTrouve['prenom'];
+            $_SESSION['email']     = $utilisateurTrouve['email'];
+            $_SESSION['telephone']     = $utilisateurTrouve['telephone'];  
         }
-
-        return ($utilisateurTrouve !== null && $utilisateurTrouve !== false);
+    } elseif ($typeUtilisateur === 'client') {
+        $utilisateurTrouve = $this->modele->connexionClient($email, $motDePasse);
+        if ($utilisateurTrouve) {
+            $_SESSION['user_id']     = $utilisateurTrouve['id_client'];
+            $_SESSION['type_user']   = 'client';
+            $_SESSION['nom']         = $utilisateurTrouve['nom'];
+            $_SESSION['prenom']      = $utilisateurTrouve['prenom'];
+            $_SESSION['email']       = $utilisateurTrouve['email']; 
+            $_SESSION['telephone']   = $utilisateurTrouve['telephone'];
+            $_SESSION['type_client'] = $utilisateurTrouve['type'];
+        }
+    } elseif ($typeUtilisateur === 'moniteur') {
+        $utilisateurTrouve = $this->modele->connexionMoniteur($email, $motDePasse);
+        if ($utilisateurTrouve) {
+            $_SESSION['user_id']   = $utilisateurTrouve['id_moniteur'];
+            $_SESSION['type_user'] = 'moniteur';
+            $_SESSION['nom']       = $utilisateurTrouve['nom'];
+            $_SESSION['prenom']    = $utilisateurTrouve['prenom'];
+            $_SESSION['email']     = $utilisateurTrouve['email'];
+            $_SESSION['telephone'] = $utilisateurTrouve['telephone'];
+            $_SESSION['agrement']  = $utilisateurTrouve['numero_agrement'];
+        }
     }
+
+    return ($utilisateurTrouve !== null && $utilisateurTrouve !== false);
+}
 
     public function deconnecterUtilisateur() {
         session_unset();

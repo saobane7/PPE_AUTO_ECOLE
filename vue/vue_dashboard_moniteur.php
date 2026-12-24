@@ -290,7 +290,7 @@
               <span>Total cours</span>
               <strong><?php echo $dash['stats']['nb_cours_total']; ?></strong>
             </div>
-            <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee;">
+            <div style="display:fleFnbx; justify-content:space-between; padding:10px 0; border-bottom:1px solid #eee;">
               <span>Cours terminés</span>
               <strong><?php echo $dash['stats']['nb_cours_termines']; ?></strong>
             </div>

@@ -78,19 +78,17 @@ CREATE TABLE examen (
 );
 
 
-create table user (
-	iduser int(3) not null auto_increment,
-	nom varchar (50),
-	prenom varchar(50),
-	email varchar(50),
-	mdp varchar(255),
-	droits enum ("user", "admin"),
-	primary key (iduser)
+CREATE TABLE admin (
+    id_admin INT PRIMARY KEY AUTO_INCREMENT,
+    nom VARCHAR(50) NOT NULL,
+    prenom VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    mdp VARCHAR(255) NOT NULL,
+    telephone VARCHAR(20) NOT NULL,
 );
 
-insert into user values (null,"Illyes", "Adrien", "a@gmail.com", "123", "admin");
-insert into user values (null,"Idir", "Rayane", "b@gmail.com", "456", "user");
-
+INSERT INTO admin (nom, prenom, email, mdp, telephone) VALUES
+('Illyes', 'Adrien', 'a@gmail.com', '123', '08469752345');
 
 INSERT INTO client (nom, prenom, email, mot_de_passe, telephone, date_naissance, type) VALUES
 ('Dupont','Jean','jean@mail.com','pass1','0600000001','2000-01-10','particulier'),
